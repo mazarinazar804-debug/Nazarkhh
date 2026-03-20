@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd700}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Nastaliq Urdu',serif;color:#fff;overflow:hidden;background:#020111}/* INPUT */ #inputScreen{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:black;z-index:10} .title{font-size:2.5rem;color:var(--gold);text-shadow:0 0 25px var(--gold)} input{margin-top:15px;padding:14px;border-radius:12px;border:none;font-size:1.1rem;text-align:center} button{margin-top:10px;padding:12px 25px;border:none;border-radius:12px;background:var(--gold);cursor:pointer}
+
+/* MAIN */ #main{position:fixed;inset:0;opacity:0;transition:1s} #main.show{opacity:1}
+
+/* FULL MOSQUE BACKGROUND */ .mosqueBG{position:absolute;inset:0}
+
+/* MOON */ .moon{position:absolute;top:60px;right:60px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--gold));box-shadow:0 0 80px var(--gold),0 0 150px rgba(255,215,0,.5)}
+
+/* TEXT */ #eidText{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%) scale(.5);font-size:3rem;color:var(--gold);opacity:0;text-shadow:0 0 30px var(--gold);transition:1.2s} #eidText.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* STARS */ .star{position:absolute;width:2px;height:2px;background:white;animation:twinkle 2s infinite alternate} @keyframes twinkle{from{opacity:.2}to{opacity:1}}
+
+/* COLORFUL FIREWORKS */ .fire{position:absolute;width:6px;height:6px;border-radius:50%;animation:boom 1s ease-out forwards} @keyframes boom{0%{transform:scale(0);opacity:1}100%{transform:scale(12);opacity:0}}
+
+</style>
+</head>
+<body><div id="inputScreen">
+  <div class="title">🌙 عید مبارک 🌙</div>
+  <input id="nameInput" placeholder="آپ کا نام">
+  <button onclick="startEid()">Start</button>
+</div><div id="main"><!-- FULL SCREEN MOSQUE SVG --><svg class="mosqueBG" viewBox="0 0 1000 600" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#020111"/>
+      <stop offset="100%" stop-color="#0a1a3a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="600" fill="url(#sky)"/>  <!-- Mosque silhouette across screen -->  <g fill="#000">
+    <rect x="0" y="400" width="1000" height="200"/>
+    <rect x="100" y="350" width="200" height="250"/>
+    <rect x="700" y="350" width="200" height="250"/>
+    <rect x="350" y="300" width="300" height="300"/>
+    <circle cx="500" cy="300" r="90"/>
+    <rect x="480" y="150" width="40" height="150"/>
+    <circle cx="500" cy="140" r="12" fill="gold"/>
+  </g>
+</svg><div class="moon"></div>
+<div id="eidText"></div></div><audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2023/03/21/audio_9c1b9f0b4f.mp3" type="audio/mpeg">
+</audio><script>
+// stars
+for(let i=0;i<150;i++){let s=document.createElement('div');s.className='star';s.style.top=Math.random()*100+'vh';s.style.left=Math.random()*100+'vw';document.body.appendChild(s)}
+
+function fireworks(){
+ setInterval(()=>{
+   for(let i=0;i<5;i++){
+     let f=document.createElement('div');
+     f.className='fire';
+     f.style.top=Math.random()*80+'vh';
+     f.style.left=Math.random()*100+'vw';
+     f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+     document.body.appendChild(f);
+     setTimeout(()=>f.remove(),1000);
+   }
+ },300);
+}
+
+function startEid(){
+ let name=document.getElementById('nameInput').value.trim();
+ if(!name){alert('نام درج کریں');return}
+
+ document.getElementById('inputScreen').style.display='none';
+ document.getElementById('main').classList.add('show');
+
+ let t=document.getElementById('eidText');
+ t.innerHTML=`✨ ${name} کو عید مبارک 🌙`;
+ setTimeout(()=>t.classList.add('show'),300);
+
+ document.getElementById('music').play();
+ fireworks();
+}
+</script></body>
+</html>
